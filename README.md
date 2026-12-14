@@ -1,6 +1,14 @@
 # agent-utils
 
-Reusable utilities for building LangChain and LangGraph agents with AWS Bedrock, SSL trust store injection, web search, settings management, and printing helpers.
+A small Python library for building and orchestrating LangChain / LangGraph agents on **AWS Bedrock**. Install it once and skip the setup code you would otherwise copy into every agent project.
+
+What it gives you:
+
+- **Bedrock agent starters**: ready-made Claude chat models, judge models, embeddings and `create_agent` agents (`agent_utils.bedrock`), plus model and inference-profile discovery (`agent_utils.bedrock.management`).
+- **Bedrock profile from `.env`**: reads the AWS profile and region from your project's git-ignored `.env`. A committed `base.env` holds placeholders only, and the library warns you if your `.env` isn't git-ignored.
+- **Conversation printing**: shows agent/user messages as a chat-style transcript, with user, AI, tool calls and tool results laid out separately (`agent_utils.print_utils`).
+- **Web search with Valyu**: a one-call search helper for agent tools (`agent_utils.web_search`).
+- **Works behind corporate proxies**: on import it switches Python to the OS certificate store (`truststore`), so HTTPS works behind TLS-inspecting proxies such as Zscaler.
 
 ## Install
 
@@ -166,19 +174,6 @@ UV_NATIVE_TLS=1 uv build
 ```
 
 ## Module Reference
-
-This library replaces the old `utils` helpers from earlier projects. Import paths have changed:
-
-### Old → New Import Paths
-
-| Old import | New import |
-|---|---|
-| `from utils.ssl_utils import init_trust_store` | `from agent_utils import init_trust_store` |
-| `from utils.aws_bedrock_loader_utils import get_llm` | `from agent_utils.bedrock import get_llm` |
-| `from utils.aws_bedrock_management_utils import get_enabled_models` | `from agent_utils.bedrock.management import get_enabled_models` |
-| `from utils.web_search_utils import web_search_using_valyu` | `from agent_utils.web_search import web_search_using_valyu` |
-| `from utils.settings_loader import Settings` | `from agent_utils.settings import Settings` |
-| `from utils.print_utils import print_conversation` | `from agent_utils.print_utils import print_conversation` |
 
 ### SSL & Trust Store
 
