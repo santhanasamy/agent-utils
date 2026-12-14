@@ -1,0 +1,37 @@
+# Pre-commit hooks for secret scanning and code quality
+# Install: uv run pre-commit install
+# Run manually: uv run pre-commit run --all-files
+
+default_install_hook_types: [pre-commit, pre-push]
+
+repos:
+  # Standard pre-commit hooks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+
+  # Local hooks
+  - repo: local
+    hooks:
+      # Gitleaks: scan for secrets
+      # Requires: brew install gitleaks
+      - id: gitleaks
+        name: Gitleaks secret scanner
+        entry: gitleaks git --pre-commit --staged --redact --no-banner -v
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
+      # Custom denylist check (runs on pre-push)
+      - id: denylist
+        name: Check denylist terms
+        entry: scripts/check_denylist.sh
+        language: script
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]

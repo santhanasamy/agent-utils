@@ -1,0 +1,24 @@
+# .denylist.example
+#
+# Example denylist for preventing work-related identifiers from being committed.
+# Copy this to .denylist and add your own terms (one per line).
+# The check_denylist.sh script will search for these terms case-insensitively in:
+#   - All tracked file contents
+#   - Git commit metadata (author/committer names and emails)
+#
+# Common terms to add:
+#
+# Company domain (e.g., your work email domain)
+# acmecorp.com
+#
+# Work GitHub username
+# john-doe-acmecorp
+#
+# AWS profile names from your .aws/config or .env files
+# acmecorp-production
+# acmecorp-staging
+#
+# Project codenames or internal identifiers
+# project-confidential
+#
+# Note: .denylist itself is git-ignored and won't be committed.
