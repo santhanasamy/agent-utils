@@ -1,4 +1,4 @@
-# agent-utils
+# Agent-utils
 
 A small Python library for building and orchestrating LangChain / LangGraph agents on **AWS Bedrock**. Install it once and skip the setup code you would otherwise copy into every agent project.
 
@@ -17,7 +17,7 @@ What it gives you:
 Download the latest wheel from the [Releases page](https://github.com/santhanasamy/agent-utils/releases):
 
 ```bash
-# Download latest release wheel
+# Download the release wheel
 gh release download vX.Y.Z -R santhanasamy/agent-utils -p '*.whl' -D wheels/
 
 # Install with all extras
@@ -27,7 +27,71 @@ pip install "./wheels/agent_utils-X.Y.Z-py3-none-any.whl[all]"
 pip install "./wheels/agent_utils-X.Y.Z-py3-none-any.whl[bedrock,search]"
 ```
 
+### Through Pip (e.g. in a notebook)
+
+```python
+# Option A: the released wheel (pinned, recommended)
+%pip install "agent_utils[all] @ https://github.com/santhanasamy/agent-utils/releases/download/v0.1.0/agent_utils-0.1.0-py3-none-any.whl"
+
+# Option B: straight from git, at the tag
+%pip install "agent_utils[all] @ git+https://github.com/santhanasamy/agent-utils.git@v0.1.0"
+```
+
+To install only some features, swap `[all]` for `[bedrock,print]`, `[search]` and so on. Restart the kernel after installing.
+
 Once the repository is public, the Release asset URL works without authentication.
+
+### As a Dependency in Your Project
+
+**With uv (recommended):**
+
+```bash
+# From the release wheel
+uv add "agent_utils[all] @ https://github.com/santhanasamy/agent-utils/releases/download/v0.1.0/agent_utils-0.1.0-py3-none-any.whl"
+
+# Or from the git tag
+uv add "agent_utils[all] @ git+https://github.com/santhanasamy/agent-utils.git@v0.1.0"
+```
+
+**In `pyproject.toml` by hand:**
+
+```toml
+[project]
+dependencies = [
+    "agent_utils[bedrock,print] @ git+https://github.com/santhanasamy/agent-utils.git@v0.1.0",
+]
+```
+
+If your project builds with **hatchling**, also add this, or the build rejects the URL dependency:
+
+```toml
+[tool.hatch.metadata]
+allow-direct-references = true
+```
+
+With uv you can keep the requirement as a plain name and put the source in a separate table:
+
+```toml
+[project]
+dependencies = ["agent_utils[all]"]
+
+[tool.uv.sources]
+agent_utils = { git = "https://github.com/santhanasamy/agent-utils.git", tag = "v0.1.0" }
+```
+
+**In `requirements.txt`:**
+
+```
+agent_utils[all] @ git+https://github.com/santhanasamy/agent-utils.git@v0.1.0
+```
+
+**Notes:**
+
+- **Pin a tag:** always use one, like `@v0.1.0`, so builds stay reproducible.
+- **While the repo is private:**
+  - The git form needs credentials. Use `git+ssh://git@github.com/santhanasamy/agent-utils.git@v0.1.0`, or have `gh auth login` / a git credential helper set up.
+  - The release-asset URL won't work without auth, so use the git form until the repo is public.
+- **Local development:** `uv add --editable ../agent-utils` points the dependency at a local checkout instead.
 
 ### Editable Install (for library development)
 
